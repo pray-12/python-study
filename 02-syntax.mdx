@@ -1,0 +1,71 @@
+# Python on Linux, Versions & Indentation
+
+## Check Python Version
+
+```bash
+python --version
+python3 --version
+```
+
+## Run Python
+
+```bash
+python
+```
+
+or
+
+```bash
+python3
+```
+
+## Execute Script
+
+```bash
+python app.py
+```
+
+## Indentation
+
+Python uses spaces instead of braces.
+
+Correct:
+
+```python
+if True:
+    print("Hello")
+```
+
+Wrong:
+
+```python
+if True:
+print("Hello")
+```
+
+Create a sh program.
+
+```bash
+x = 0
+echo "indentation validate"
+
+if [x == 0]
+then
+    echo "x is 0"
+else
+    echo "x is not 0"
+fi
+ echo "Statement is outside the if block"
+```
+
+Same program in Python.
+
+```python
+x=0
+print("indentation validate")
+if x==0:
+    print("x is 0")
+else:
+    print("x is not 0")
+print("Statement is outside the if block")
+```

@@ -1,0 +1,917 @@
+## What are Built-in Functions?
+
+Built-in functions are functions that are already available in Python. You can use them directly without importing any module.
+
+# Commonly Used Built-in Functions
+
+### dir() function
+
+Returns a list of all the built-in functions in the module.
+
+```python
+print(dir())
+```
+
+### Output
+
+```python
+['__annotations__', '__builtins__', '__cached__', '__doc__', '__file__', '__loader__', '__name__', '__package__', '__spec__']
+```
+
+## 1. print()
+
+Displays output on the screen.
+
+```python
+print("Hello")
+print(100)
+```
+
+### Output
+
+```text
+Hello
+100
+```
+
+## 2. input()
+
+Takes input from the user.
+
+```python
+name = input("Enter your name: ")
+print(name)
+```
+
+## 3. type()
+
+Returns the data type of an object.
+
+```python
+x = 10
+
+print(type(x))
+```
+
+### Output
+
+```text
+<class 'int'>
+```
+
+## 4. len()
+
+Returns the number of items in an object.
+
+```python
+name = "Python"
+
+print(len(name))
+```
+
+### Output
+
+```text
+6
+```
+
+## 5. int()
+
+Converts a value to an integer.
+
+```python
+num = int("10")
+
+print(num)
+```
+
+### Output
+
+```text
+10
+```
+
+## 6. float()
+
+Converts a value to a floating-point number.
+
+```python
+price = float("10.5")
+
+print(price)
+```
+
+### Output
+
+```text
+10.5
+```
+
+## 7. str()
+
+Converts a value to a string.
+
+```python
+age = 25
+
+print(str(age))
+```
+
+### Output
+
+```text
+"25"
+```
+
+## 8. bool()
+
+Converts a value to Boolean.
+
+```python
+print(bool(1))
+print(bool(0))
+```
+
+### Output
+
+```text
+True
+False
+```
+
+## 9. list()
+
+Converts data into a list.
+
+```python
+text = "Python"
+
+print(list(text))
+```
+
+### Output
+
+```python
+['P', 'y', 't', 'h', 'o', 'n']
+```
+
+## 10. tuple()
+
+Converts data into a tuple.
+
+```python
+nums = [1, 2, 3]
+
+print(tuple(nums))
+```
+
+### Output
+
+```python
+(1, 2, 3)
+```
+
+## 11. set()
+
+Creates a set and removes duplicates.
+
+```python
+nums = [1, 1, 2, 3]
+
+print(set(nums))
+```
+
+### Output
+
+```python
+{1, 2, 3}
+```
+
+## 12. dict()
+
+Creates a dictionary.
+
+```python
+person = dict(name="John", age=25)
+
+print(person)
+```
+
+### Output
+
+```python
+{'name': 'John', 'age': 25}
+```
+
+# Mathematical Functions
+
+## 13. abs()
+
+Returns the absolute value.
+
+**what is absolute value?**
+- The absolute value of a number is the distance of that number from 0 on the number line.
+- It is always positive.
+- It is represented by |x|.
+- Example: |10| = 10, |-10| = 10 , |-2| = 2 , |2| = 2, |-32| = 32 , |32| = 32
+
+```python
+print(abs(-10))
+```
+
+### Output
+
+```text
+10
+```
+
+## 14. round()
+
+Rounds a number.
+
+```python
+print(round(10.67))
+```
+
+### Output
+
+```text
+11
+```
+
+## 15. max()
+
+Returns the largest value.
+
+```python
+print(max(10, 20, 30))
+```
+
+### Output
+
+```text
+30
+```
+
+## 16. min()
+
+Returns the smallest value.
+
+```python
+print(min(10, 20, 30))
+```
+
+### Output
+
+```text
+10
+```
+
+## 17. sum()
+
+Returns the total sum.
+
+```python
+nums = [10, 20, 30]
+
+print(sum(nums))
+```
+
+### Output
+
+```text
+60
+```
+
+## 18. pow()
+
+Returns power value.
+
+```python
+print(pow(2, 3))
+```
+
+### Output
+
+```text
+8
+```
+
+# Iteration Functions
+
+## 19. range()
+
+Generates a sequence of numbers.
+
+```python
+for i in range(5):
+    print(i)
+```
+
+### Output
+
+```text
+0
+1
+2
+3
+4
+```
+
+## 20. enumerate()
+
+Returns index and value.
+
+```python
+fruits = ["apple", "banana"]
+
+for index, value in enumerate(fruits):
+    print(index, value)
+```
+
+### Output
+
+```text
+0 apple
+1 banana
+```
+
+## 21. zip()
+
+Combines multiple iterables element by element.
+
+```python
+names = ["John", "Alice"]
+ages = [25, 30]
+
+print(list(zip(names, ages)))
+```
+
+### Output
+
+```python
+[('John', 25), ('Alice', 30)]
+```
+
+# Sorting Functions
+
+## 22. sorted()
+
+Returns a sorted list.
+
+```python
+nums = [5, 2, 8, 1]
+
+print(sorted(nums))
+```
+
+### Output
+
+```python
+[1, 2, 5, 8]
+```
+
+## 23. reversed()
+
+Returns a reverse iterator.
+
+```python
+nums = [1, 2, 3]
+
+print(list(reversed(nums)))
+```
+
+### Output
+
+```python
+[3, 2, 1]
+```
+
+# Character Functions
+
+## 24. chr()
+
+Returns character from Unicode.
+
+```python
+print(chr(65)) 
+```
+
+### Output
+
+```text
+A
+```
+
+## 25. ord()
+
+Returns Unicode value of a character.
+
+```python
+print(ord("A"))
+```
+
+### Output
+
+```text
+65
+```
+
+# Object Functions
+
+## 26. id()
+
+Returns memory address of an object.
+
+```python
+x = 10
+
+print(id(x))
+```
+
+## 27. isinstance()
+
+Checks object type.
+
+```python
+print(isinstance(10, int))
+```
+
+### Output
+
+```text
+True
+```
+
+## 28. help()
+
+Displays documentation.
+
+```python
+help(len)
+```
+
+## 29. find()
+
+Returns the index of the first occurrence of a substring.
+
+```python
+print("Hello".find("o"))
+```
+
+### Output
+
+```text
+1
+```
+
+## 30. replace()
+
+Replaces a substring with another substring.
+
+```python
+print("Hello".replace("o", "a"))
+```
+
+### Output
+
+```text
+Hello
+```
+
+## 31. split()
+
+**what is split()?**
+- It is a built-in function that splits a string into a list of substrings.
+- It is used to split a string into a list of substrings based on a delimiter.
+- It returns a list of substrings.
+- Example: "Hello, World".split(",") returns ['Hello', ' World']
+
+
+Splits a string into a list of substrings.
+
+```python
+print("Hello, World".split(","))
+```
+
+### Output
+
+```text
+['Hello', ' World']
+```
+## 32. join()
+
+**what is join()?**
+- It is a built-in function that joins a list of substrings into a single string.
+- It is used to join a list of substrings into a single string based on a delimiter.
+- It returns a single string.
+- Example: ["Hello", "World"].join(",") returns "Hello, World"
+
+```python
+print(".".join(["Hello", "World"]))
+```
+
+### Output
+
+```text
+Hello.World
+```
+
+### append()
+
+**what is append()?**
+- It is a built-in function that adds an element to the end of a list.
+- It is used to add an element to the end of a list.
+- It returns the list with the new element added.
+- Example: ["Hello", "World"].append("Python") returns ["Hello", "World", "Python"]
+
+```python
+print(["Hello", "World"].append("Python"))
+```
+
+### Output
+
+```text
+["Hello", "World", "Python"]
+```
+
+### extend()
+
+**what is extend()?**
+- It is a built-in function that adds all elements of a list to the end of another list.
+- It is used to add all elements of a list to the end of another list.
+- It returns the list with the new elements added.
+- Example: ["Hello", "World"].extend(["Python", "Java"]) returns ["Hello", "World", "Python", "Java"]
+
+```python
+print(["Hello", "World"].extend(["Python", "Java"]))
+```
+
+### Output
+
+```text
+["Hello", "World", "Python", "Java"]
+```
+
+# Most Important Built-ins for Interviews
+
+```python
+print()
+input()
+type()
+len()
+int()
+float()
+str()
+list()
+tuple()
+set()
+dict()
+range()
+enumerate()
+zip()
+sorted()
+reversed()
+max()
+min()
+sum()
+abs()
+round()
+isinstance()
+```
+## 1. What are Built-in Functions in Python?
+
+### Answer
+
+Built-in functions are predefined functions that come with Python. They can be used directly without importing any module.
+
+Example:
+
+```python
+print("Hello")
+len("Python")
+```
+
+## 2. What is the difference between type() and isinstance()?
+
+### Answer
+
+`type()` returns the exact type of an object.
+
+```python
+x = 10
+print(type(x))
+```
+
+Output:
+
+```text
+<class 'int'>
+```
+
+`isinstance()` checks whether an object belongs to a specific class or its parent class.
+
+```python
+print(isinstance(10, int))
+```
+
+Output:
+
+```text
+True
+```
+
+### Interview Point
+
+`isinstance()` is preferred in OOP because it supports inheritance.
+
+## 3. What is the difference between sorted() and sort()?
+
+### Answer
+
+#### sorted()
+
+- Returns a new sorted list.
+- Works on lists, tuples, strings, etc.
+
+```python
+nums = [3, 1, 2]
+
+print(sorted(nums))
+```
+
+Output:
+
+```python
+[1, 2, 3]
+```
+
+#### sort()
+
+- Modifies the original list.
+- Works only on lists.
+
+```python
+nums = [3, 1, 2]
+
+nums.sort()
+print(nums)
+```
+
+Output:
+
+```python
+[1, 2, 3]
+```
+
+## 4. What is the difference between list() and tuple()?
+
+### Answer
+
+| List | Tuple |
+|--------|--------|
+| Mutable | Immutable |
+| Uses [] | Uses () |
+| Can be modified | Cannot be modified |
+
+```python
+my_list = [1, 2, 3]
+my_tuple = (1, 2, 3)
+```
+
+## 5. What is enumerate()?
+
+### Answer
+
+`enumerate()` returns both index and value while iterating.
+
+```python
+fruits = ["apple", "banana"]
+
+for index, value in enumerate(fruits):
+    print(index, value)
+```
+
+Output:
+
+```text
+0 apple
+1 banana
+```
+
+## 6. What is zip()?
+
+### Answer
+
+`zip()` combines multiple iterables element by element.
+
+```python
+names = ["John", "Alice"]
+ages = [25, 30]
+
+print(list(zip(names, ages)))
+```
+
+Output:
+
+```python
+[('John', 25), ('Alice', 30)]
+```
+
+## 7. What is the use of range()?
+
+### Answer
+
+`range()` generates a sequence of numbers.
+
+```python
+for i in range(5):
+    print(i)
+```
+
+Output:
+
+```text
+0
+1
+2
+3
+4
+```
+
+### Interview Point
+
+`range()` is memory efficient because it generates values on demand.
+
+## 8. What is the difference between chr() and ord()?
+
+### Answer
+
+#### chr()
+
+Converts Unicode number to character.
+
+```python
+print(chr(65))
+```
+
+Output:
+
+```text
+A
+```
+
+#### ord()
+
+Converts character to Unicode number.
+
+```python
+print(ord("A"))
+```
+
+Output:
+
+```text
+65
+```
+
+## 9. What is the difference between max(), min(), and sum()?
+
+### Answer
+
+```python
+nums = [10, 20, 30]
+
+print(max(nums))
+print(min(nums))
+print(sum(nums))
+```
+
+Output:
+
+```text
+30
+10
+60
+```
+
+- `max()` → largest value
+- `min()` → smallest value
+- `sum()` → total
+
+## 10. What is abs()?
+
+### Answer
+
+Returns the absolute (positive) value.
+
+```python
+print(abs(-100))
+```
+
+Output:
+
+```text
+100
+```
+
+## 11. What is round()?
+
+### Answer
+
+Rounds a floating-point number.
+
+```python
+print(round(10.75))
+```
+
+Output:
+
+```text
+11
+```
+
+## 12. What is help()?
+
+### Answer
+
+Displays documentation about a function or module.
+
+```python
+help(len)
+```
+
+Used to understand function signatures and behavior.
+
+## 13. What is id()?
+
+### Answer
+
+Returns the memory address (identity) of an object.
+
+```python
+x = 10
+
+print(id(x))
+```
+
+### Interview Point
+
+Useful for understanding object references and memory allocation.
+
+## 14. Which Built-in Functions are most commonly used in DevOps Automation?
+
+### Answer
+
+Frequently used functions:
+
+```python
+print()
+input()
+len()
+type()
+str()
+int()
+float()
+list()
+dict()
+set()
+range()
+enumerate()
+zip()
+sorted()
+sum()
+max()
+min()
+isinstance()
+```
+
+Used in:
+- Log processing
+- Automation scripts
+- Configuration parsing
+- API response handling
+- Data validation
+
+## 15. Why are Built-in Functions Faster?
+
+### Answer
+
+Built-in functions are implemented in C internally and optimized for performance.
+
+Example:
+
+```python
+sum(numbers)
+```
+
+is generally faster than:
+
+```python
+total = 0
+
+for num in numbers:
+    total += num
+```
+
+because the built-in function is optimized at the interpreter level.

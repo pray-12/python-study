@@ -1,0 +1,258 @@
+## What are Conditions?
+
+Conditions allow a program to make decisions based on whether an expression evaluates to `True` or `False`.
+
+## if Statement
+
+Used to execute a block of code when a condition is true.
+
+```python
+age = 18
+
+if age >= 18:
+    print("Eligible to vote") # Eligible to vote
+```
+
+## if-else Statement
+
+Used when there are two possible outcomes.
+
+```python
+age = 16
+
+if age >= 18:
+    print("Eligible to vote")
+else:
+    print("Not eligible to vote")
+```
+
+### Output
+
+```text
+Not eligible to vote
+```
+
+## if-elif-else Statement
+
+Used to check multiple conditions.
+
+```python
+marks = 75
+
+if marks >= 90:
+    print("Grade A")
+elif marks >= 75:
+    print("Grade B")
+elif marks >= 50:
+    print("Grade C")
+else:
+    print("Fail")
+```
+
+### Output
+
+```text
+Grade B
+```
+
+## Nested if Statement
+
+An `if` statement inside another `if` statement.
+
+```python
+# This code checks if a person can drive based on their age and license status.
+
+age = 25              # Person's age
+has_license = True    # Whether the person has a driving license
+
+# First, check if the person is 18 or older
+if age >= 18:
+    # If so, check if they have a license
+    if has_license:
+        print("Can Drive")   # Print this message if both conditions are true
+```
+
+### Output
+
+```text
+Can Drive
+```
+
+## Short-Hand if
+
+Used when only one statement needs to be executed.
+
+```python
+age = 20
+
+if age >= 18: print("Adult")
+```
+
+## Short-Hand if-else (Ternary Operator)
+
+```python
+age = 20
+
+result = "Adult" if age >= 18 else "Minor"
+print(result)
+```
+
+### Output
+
+```text
+Adult
+```
+
+## Comparison Operators
+
+| Operator | Meaning |
+|----------|---------|
+| `==` | Equal To |
+| `!=` | Not Equal To |
+| `>` | Greater Than |
+| `<` | Less Than |
+| `>=` | Greater Than or Equal To |
+| `<=` | Less Than or Equal To |
+
+### Example
+
+```python
+x = 10
+
+if x == 10:
+    print("Matched")
+```
+
+---
+
+## Logical Operators
+
+### and
+
+Returns `True` if both conditions are true.
+
+```python
+age = 25
+salary = 50000
+
+if age > 18 and salary > 30000:
+    print("Eligible")
+```
+
+### or
+
+Returns `True` if at least one condition is true.
+
+```python
+age = 16
+has_permission = True
+
+if age >= 18 or has_permission:
+    print("Allowed")
+```
+
+### not
+
+Reverses the result.
+
+```python
+is_raining = False
+
+if not is_raining:
+    print("Go Outside")
+```
+
+### Output
+
+```text
+Go Outside
+```
+
+## Pass Statement
+
+Used when a condition block cannot be left empty.
+
+```python
+x = 10
+
+if x > 5:
+    pass
+```
+
+## Real-World Example: Login Validation
+
+```python
+username = "admin"
+password = "1234"
+
+if username == "admin" and password == "1234":
+    print("Login Successful")
+else:
+    print("Invalid Credentials")
+```
+
+### Output
+
+```text
+Login Successful
+```
+
+## Interview Questions
+
+### Basic
+
+1. What is an `if` statement?
+
+    - Used to execute a block of code when a condition is true.
+2. What is the difference between `if` and `if-else`?
+
+    - `if` is used to execute a block of code when a condition is true.
+    - `if-else` is used to execute a block of code when a condition is true or false.
+3. What is the purpose of `elif`?
+
+    - `elif` is used to check multiple conditions.
+4. Can an `if` statement exist without an `else` block?
+
+    - Yes, an `if` statement can exist without an `else` block.
+5. Why is indentation important in Python?
+
+    - Indentation is important in Python to indicate the block of code that belongs to the `if`, `elif`, or `else` statement.
+
+### Intermediate
+
+6. What is a nested `if` statement?
+
+    - A nested `if` statement is an `if` statement inside another `if` statement.
+7. What is the difference between `and` and `or`?
+
+    - `and` is used to check if both conditions are true.
+    - `or` is used to check if at least one condition is true.
+8. What does the `not` operator do?
+
+    - `not` is used to reverse the result.
+9. What is the ternary operator in Python?
+
+    - The ternary operator is a shorthand way to write an `if-else` statement.
+10. What is the purpose of the `pass` statement?
+
+    - `pass` is used to do nothing.
+
+### Advanced
+
+11. What happens if multiple `elif` conditions evaluate to `True`?
+
+    - The first `elif` condition that evaluates to `True` will be executed.
+12. How does Python evaluate complex conditional expressions?
+
+    - Python evaluates complex conditional expressions from left to right.
+13. When should you use nested conditions versus logical operators?
+
+    - You should use nested conditions when you have multiple conditions to check.
+    - You should use logical operators when you have multiple conditions to check.
+14. What are truthy and falsy values in Python?
+
+    - Truthy values are values that are considered `True` in a boolean context.
+    - Falsy values are values that are considered `False` in a boolean context.
+15. How can conditional statements improve program flow?
+
+    - Conditional statements can improve program flow by allowing the program to execute different blocks of code based on different conditions.

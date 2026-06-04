@@ -1,0 +1,162 @@
+# Python Operators
+
+## What are Operators?
+
+Operators are special symbols used to perform operations on variables and values.
+
+# 1. Arithmetic Operators
+
+Used for mathematical calculations.
+
+| Operator | Description | Example |
+|----------|-------------|---------|
+| `+` | Addition | `10 + 5` |
+| `-` | Subtraction | `10 - 5` |
+| `*` | Multiplication | `10 * 5` |
+| `/` | Division | `10 / 5 = 2.0` |
+| `//` | Floor Division | `10 // 3 = 3` |
+| `%` | Modulus | `10 % 3 = 1` |
+| `**` | Exponentiation | `2 ** 3 = 8` |
+
+```python
+a = 10
+b = 3
+print(a + b) # 13
+print(a - b) # 7
+print(a * b) # 30
+print(a / b) # 3.3333333333333335
+print(a // b) # 3
+print(a % b) # 1
+print(a ** b) # 1000
+```
+
+# 2. Comparison Operators
+
+| Operator | Meaning |
+|----------|---------|
+| `==` | Equal to |
+| `!=` | Not equal to |
+| `>` | Greater than |
+| `<` | Less than |
+| `>=` | Greater than or equal to |
+| `<=` | Less than or equal to |
+
+
+# 3. Assignment Operators
+
+| Operator | Example |
+|----------|---------|
+| `=` | `x = 5` |
+| `+=` | `x += 5` |
+| `-=` | `x -= 5` |
+| `*=` | `x *= 5` |
+| `/=` | `x /= 5` |
+
+
+# 4. Logical Operators
+
+| Operator | Meaning |
+|----------|---------|
+| `and` | Both conditions true |
+| `or` | At least one condition true |
+| `not` | Reverse result |
+
+```python
+a = True
+b = False
+print(a and b) # False
+print(a or b) # True
+print(not a) # False
+```
+
+# 5. Membership Operators
+
+| Operator | Meaning |
+|----------|---------|
+| `in` | Exists in sequence |
+| `not in` | Does not exist |
+
+```python
+a = [1, 2, 3, 4, 5]
+print(1 in a) # True
+print(6 not in a) # True
+```
+
+# 6. Identity Operators
+
+| Operator | Meaning |
+|----------|---------|
+| `is` | Same object |
+| `is not` | Different object |
+
+```python
+a = [1, 2, 3, 4, 5]
+b = [1, 2, 3, 4, 5]
+print(a is b) # False because a and b are different objects
+print(a is not b) # True because a and b are different objects
+```
+
+```python
+a = [1, 2, 3, 4, 5]
+b = a
+print(a is b) # True because a and b are the same object
+print(a is not b) # False because a and b are the same object
+```
+
+# 7. Bitwise Operators
+
+| Operator | Description | explanation |
+|----------|-------------|-------------|
+| `&` | AND | The result is 1 if both of the bits are 1. |
+| `|` | OR | The result is 1 if either of the bits is 1. |
+| `^` | XOR | The result is 1 if only one of the bits is 1. |
+| `~` | NOT | The result is the inverse of the bit. |
+| `<<` | Left Shift | The result is the left shift of the bit. |
+| `>>` | Right Shift | The result is the right shift of the bit. |
+
+```python
+a = 10
+b = 5
+print(a & b) # 0 
+print(a | b) # 15
+print(a ^ b) # 15
+print(~a) # -11
+print(a << 2) # 40
+print(a >> 2) # 2
+```
+
+# Operator Precedence
+
+A precedence is a rule that determines the order of operations in an expression.
+
+```python
+a = 10
+b = 5
+print(a + b * 2) # 20
+print((a + b) * 2) # 30
+print(a + (b * 2)) # 20
+print(a-b/2) # 7.5
+print(a-(b/2)) # 7.5
+print(a-b/2) # 7.5
+print(a-b/2) # 7.5
+```
+
+1. `()`
+2. `**`
+3. `*`, `/`, `//`, `%`
+4. `+`, `-`
+5. Comparison Operators
+6. `not`
+7. `and`
+8. `or`
+
+
+# Interview Questions
+
+1. Difference between `/` and `//`?
+2. Difference between `is` and `==`?
+3. What is operator precedence?
+4. What are logical operators?
+5. What is the use of `%`?
+6. What are membership operators?
+7. Explain bitwise operators.

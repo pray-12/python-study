@@ -1,0 +1,534 @@
+# Python Functions
+
+## What is a Function?
+
+A function is a reusable block of code that performs a specific task.
+
+Instead of writing the same code multiple times, we can define it once and call it whenever needed.
+
+### Benefits of Functions
+
+- Code Reusability
+- Better Readability
+- Easier Maintenance
+- Reduces Duplication
+
+# Defining a Function
+
+## Syntax
+
+```python
+def function_name():
+    # function body
+```
+
+### Example
+
+```python
+def greet():
+    print("Hello World")
+
+greet()
+```
+
+### Output
+
+```text
+Hello World
+```
+
+# Function with Parameters
+
+Parameters allow us to pass data into a function.
+
+```python
+def greet(name):
+    print("Hello", name)
+
+greet("Preethy")
+```
+
+### Output
+
+```text
+Hello Preethy
+```
+
+# Function with Multiple Parameters
+
+```python
+def add(a, b):
+    print(a + b)
+
+add(10, 20)
+```
+
+### Output
+
+```text
+30
+```
+
+# Function with Return Statement
+
+The `return` statement sends a value back to the caller.
+
+```python
+def add(a, b):
+    return a + b
+
+result = add(10, 20)
+
+print(result)
+```
+
+### Output
+
+```text
+30
+```
+
+# Difference Between print() and return
+
+## Using print()
+
+```python
+def add(a, b):
+    print(a + b)
+
+result = add(10, 20)
+
+print(result)
+```
+
+### Output
+
+```text
+30
+None
+```
+
+### Why?
+
+Because `print()` only displays the value.
+
+The function does not return anything.
+
+## Using return()
+
+```python
+def add(a, b):
+    return a + b
+
+result = add(10, 20)
+
+print(result)
+```
+
+### Output
+
+```text
+30
+```
+
+# Default Parameters
+
+Default values are used when no argument is passed.
+
+```python
+def greet(name="Guest"):
+    print("Hello", name)
+
+greet()
+greet("Preethy")
+```
+
+### Output
+
+```text
+Hello Guest
+Hello Preethy
+```
+
+# Keyword Arguments
+
+Arguments can be passed using parameter names.
+
+```python
+def student(name, age):
+    print(name, age)
+
+student(age=22, name="Preethy")
+```
+
+### Output
+
+```text
+Preethy 22
+```
+
+# Positional Arguments
+
+Arguments are assigned based on position.
+
+```python
+def student(name, age):
+    print(name, age)
+
+student("Preethy", 22)
+```
+
+# Arbitrary Arguments (*args)
+
+Allows multiple positional arguments.
+
+```python
+def numbers(*args):
+    print(args)
+
+numbers(1, 2, 3, 4)
+```
+
+### Output
+
+```python
+(1, 2, 3, 4)
+```
+
+# Arbitrary Keyword Arguments (**kwargs)
+
+Allows multiple keyword arguments.
+
+```python
+def details(**kwargs):
+    print(kwargs)
+
+details(name="Preethy", age=22)
+```
+
+### Output
+
+```python
+{'name': 'Preethy', 'age': 22}
+```
+
+# Scope of Variables
+
+## Local Variable
+
+Accessible only inside the function.
+
+```python
+def demo():
+    x = 10
+    print(x)
+
+demo()
+```
+
+## Global Variable
+
+Accessible throughout the program.
+
+```python
+x = 100
+
+def demo():
+    print(x)
+
+demo()
+```
+
+# Lambda Function
+
+Anonymous one-line function.
+
+```python
+square = lambda x: x * x
+
+print(square(5))
+```
+
+### Output
+
+```text
+25
+```
+
+# Recursive Function
+
+A function calling itself.
+
+```python
+def countdown(n):
+    if n == 0:
+        return
+
+    print(n)
+    countdown(n - 1)
+
+countdown(5)
+```
+
+### Output
+
+```text
+5
+4
+3
+2
+1
+```
+
+# Built-in Functions vs User-defined Functions
+
+## Built-in Function
+
+```python
+print("Hello")
+len("Python")
+```
+
+Provided by Python.
+
+## User-defined Function
+
+```python
+def greet():
+    print("Hello")
+```
+
+Created by the programmer.
+
+# Practical Example
+
+## Check Even or Odd
+
+```python
+def is_even(num):
+    if num % 2 == 0:
+        return True
+    return False
+
+print(is_even(10))
+```
+
+### Output
+
+```text
+True
+```
+
+# Function Call Stack
+
+```python
+def first():
+    second()
+
+def second():
+    print("Inside Second")
+
+first()
+```
+
+Execution:
+
+```text
+first()
+    ↓
+second()
+    ↓
+print()
+```
+
+# Best Practices
+
+- Use meaningful function names.
+- Keep functions small and focused.
+- Prefer `return` over `print`.
+- Avoid global variables when possible.
+- Write reusable functions.
+
+# Interview Questions
+
+## Basic
+
+### 1. What is a function?
+
+A function is a reusable block of code that performs a specific task.
+
+### 2. Why do we use functions?
+
+- Reusability
+- Readability
+- Maintainability
+- Reduced code duplication
+
+### 3. What is the syntax for creating a function?
+
+```python
+def function_name():
+    pass
+```
+
+### 4. What is the difference between parameters and arguments?
+
+```python
+def add(a, b):  # Parameters
+    return a + b
+
+add(10, 20)     # Arguments
+```
+
+Parameters → Defined in function declaration.
+
+Arguments → Passed during function call.
+
+### 5. What is the difference between print() and return()?
+
+| print() | return() |
+|----------|-----------|
+| Displays output | Sends value back |
+| Cannot be reused | Can be stored and reused |
+
+## Intermediate
+
+### 6. What are default arguments?
+
+Arguments with predefined values.
+
+```python
+def greet(name="Guest"):
+    print(name)
+```
+
+### 7. What are keyword arguments?
+
+Arguments passed using parameter names.
+
+```python
+student(age=22, name="Preethy")
+```
+
+### 8. What is *args?
+
+Used to accept multiple positional arguments.
+
+```python
+def demo(*args):
+    pass
+```
+
+### 9. What is **kwargs?
+
+Used to accept multiple keyword arguments.
+
+```python
+def demo(**kwargs):
+    pass
+```
+
+### 10. What is variable scope?
+
+Scope determines where a variable can be accessed.
+
+- Local Scope
+- Global Scope
+
+## Advanced
+
+### 11. What is recursion?
+
+A function calling itself.
+
+```python
+def recurse():
+    recurse()
+```
+
+### 12. What is a lambda function?
+
+An anonymous one-line function.
+
+```python
+square = lambda x: x * x
+```
+
+### 13. What is the difference between local and global variables?
+
+| Local | Global |
+|---------|---------|
+| Inside function | Outside function |
+| Limited scope | Entire program |
+
+### 14. Are functions objects in Python?
+
+Yes.
+
+Functions are first-class objects.
+
+```python
+def greet():
+    pass
+
+print(type(greet))
+```
+
+Output:
+
+```text
+<class 'function'>
+```
+
+### 15. What are first-class functions?
+
+Functions can:
+
+- Be assigned to variables
+- Be passed as arguments
+- Be returned from functions
+
+Example:
+
+```python
+def greet():
+    print("Hello")
+
+x = greet
+
+x()
+```
+
+# Quick Revision
+
+```python
+# Function
+def greet():
+    pass
+
+# Parameter
+def greet(name):
+    pass
+
+# Return
+return value
+
+# Default Argument
+def greet(name="Guest"):
+    pass
+
+# *args
+def demo(*args):
+    pass
+
+# **kwargs
+def demo(**kwargs):
+    pass
+
+# Lambda
+lambda x: x * x
+
+# Recursion
+def recurse():
+    recurse()
+```

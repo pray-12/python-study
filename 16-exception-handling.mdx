@@ -1,0 +1,620 @@
+# Python Exception Handling
+
+## What is Exception Handling?
+
+Exception handling is used to handle runtime errors gracefully without stopping the program.
+
+Without exception handling, the program terminates when an error occurs.
+
+---
+
+# Example Without Exception Handling
+
+```python
+num = int(input("Enter a number: "))
+
+result = 10 / num
+
+print(result)
+```
+
+Input:
+
+```text
+0
+```
+
+Output:
+
+```text
+ZeroDivisionError: division by zero
+```
+
+Program crashes.
+
+---
+
+# What is an Exception?
+
+An exception is an error that occurs during program execution.
+
+Examples:
+
+```python
+ZeroDivisionError
+ValueError
+TypeError
+IndexError
+KeyError
+FileNotFoundError
+```
+
+---
+
+# try and except
+
+## Syntax
+
+```python
+try:
+    # risky code
+except:
+    # error handling code
+```
+
+---
+
+## Example
+
+```python
+try:
+    result = 10 / 0
+except:
+    print("Error occurred")
+```
+
+### Output
+
+```text
+Error occurred
+```
+
+---
+
+# Handling Specific Exceptions
+
+```python
+try:
+    num = int(input("Enter Number: "))
+    result = 10 / num
+
+except ZeroDivisionError:
+    print("Cannot divide by zero")
+
+except ValueError:
+    print("Please enter a valid number")
+```
+
+---
+
+# Exception as Variable
+
+```python
+try:
+    result = 10 / 0
+
+except Exception as e:
+    print(e)
+```
+
+### Output
+
+```text
+division by zero
+```
+
+---
+
+# else Block
+
+Executes only if no exception occurs.
+
+```python
+try:
+    num = 10 / 2
+
+except ZeroDivisionError:
+    print("Error")
+
+else:
+    print("Success")
+```
+
+### Output
+
+```text
+Success
+```
+
+---
+
+# finally Block
+
+Always executes whether an exception occurs or not.
+
+```python
+try:
+    result = 10 / 0
+
+except:
+    print("Error")
+
+finally:
+    print("Cleanup Complete")
+```
+
+### Output
+
+```text
+Error
+Cleanup Complete
+```
+
+---
+
+# Complete Example
+
+```python
+try:
+    num = int(input("Enter Number: "))
+
+    result = 100 / num
+
+except ValueError:
+    print("Invalid Input")
+
+except ZeroDivisionError:
+    print("Cannot divide by zero")
+
+else:
+    print("Result:", result)
+
+finally:
+    print("Program Finished")
+```
+
+---
+
+# Common Exceptions
+
+## ZeroDivisionError
+
+```python
+10 / 0
+```
+
+---
+
+## ValueError
+
+```python
+int("abc")
+```
+
+---
+
+## TypeError
+
+```python
+"10" + 10
+```
+
+---
+
+## IndexError
+
+```python
+numbers = [1, 2, 3]
+
+print(numbers[10])
+```
+
+---
+
+## KeyError
+
+```python
+person = {"name": "John"}
+
+print(person["age"])
+```
+
+---
+
+## FileNotFoundError
+
+```python
+open("abc.txt")
+```
+
+---
+
+# Raising Exceptions
+
+Use `raise` to generate exceptions manually.
+
+```python
+age = -1
+
+if age < 0:
+    raise ValueError("Age cannot be negative")
+```
+
+### Output
+
+```text
+ValueError: Age cannot be negative
+```
+
+---
+
+# Custom Exceptions
+
+```python
+class InvalidAgeError(Exception):
+    pass
+
+age = -5
+
+if age < 0:
+    raise InvalidAgeError("Invalid Age")
+```
+
+---
+
+# Multiple Exceptions
+
+```python
+try:
+    num = int(input())
+
+except (ValueError, TypeError):
+    print("Invalid Input")
+```
+
+---
+
+# Catch All Exceptions
+
+```python
+try:
+    x = 10 / 0
+
+except Exception as e:
+    print("Error:", e)
+```
+
+### Output
+
+```text
+Error: division by zero
+```
+
+---
+
+# Real-World Example
+
+## Reading a File
+
+```python
+try:
+    file = open("data.txt")
+
+    data = file.read()
+
+except FileNotFoundError:
+    print("File does not exist")
+
+finally:
+    print("Closing resources")
+```
+
+---
+
+# Exception Hierarchy
+
+```text
+BaseException
+│
+├── Exception
+│   ├── ValueError
+│   ├── TypeError
+│   ├── IndexError
+│   ├── KeyError
+│   ├── FileNotFoundError
+│   └── ZeroDivisionError
+```
+
+---
+
+# Best Practices
+
+- Catch specific exceptions.
+- Avoid using bare except.
+- Use finally for cleanup.
+- Log exceptions properly.
+- Don't suppress exceptions unnecessarily.
+
+Good:
+
+```python
+except ValueError:
+```
+
+Bad:
+
+```python
+except:
+```
+
+---
+
+# Interview Questions & Answers
+
+## 1. What is Exception Handling?
+
+### Answer
+
+Exception handling is a mechanism to handle runtime errors without terminating the program.
+
+---
+
+## 2. Why do we use Exception Handling?
+
+### Answer
+
+- Prevent application crashes
+- Handle unexpected errors
+- Improve reliability
+- Improve user experience
+
+---
+
+## 3. What is the difference between Syntax Error and Exception?
+
+### Answer
+
+| Syntax Error | Exception |
+|-------------|------------|
+| Occurs before execution | Occurs during execution |
+| Program won't start | Program starts but fails later |
+
+Example:
+
+```python
+print("Hello"
+```
+
+Syntax Error.
+
+```python
+10 / 0
+```
+
+Exception.
+
+---
+
+## 4. What is the purpose of try block?
+
+### Answer
+
+The `try` block contains code that may raise an exception.
+
+```python
+try:
+    result = 10 / 0
+```
+
+---
+
+## 5. What is the purpose of except block?
+
+### Answer
+
+Used to handle exceptions.
+
+```python
+except ZeroDivisionError:
+    print("Cannot divide by zero")
+```
+
+---
+
+## 6. What is the purpose of else block?
+
+### Answer
+
+Executes only if no exception occurs.
+
+```python
+try:
+    pass
+except:
+    pass
+else:
+    print("Success")
+```
+
+---
+
+## 7. What is the purpose of finally block?
+
+### Answer
+
+Always executes regardless of exception occurrence.
+
+Commonly used for:
+
+- Closing files
+- Closing database connections
+- Resource cleanup
+
+---
+
+## 8. What is raise?
+
+### Answer
+
+Used to manually generate exceptions.
+
+```python
+raise ValueError("Invalid Input")
+```
+
+---
+
+## 9. What is a Custom Exception?
+
+### Answer
+
+User-defined exception class.
+
+```python
+class MyError(Exception):
+    pass
+```
+
+---
+
+## 10. What is Exception as e?
+
+### Answer
+
+Captures the exception object.
+
+```python
+except Exception as e:
+    print(e)
+```
+
+Used to display actual error messages.
+
+---
+
+## 11. Why should we avoid using bare except?
+
+### Answer
+
+```python
+except:
+```
+
+Catches all exceptions and makes debugging difficult.
+
+Preferred:
+
+```python
+except ValueError:
+```
+
+---
+
+## 12. Difference Between Exception and Error?
+
+### Answer
+
+Exception:
+
+- Can be handled.
+
+Example:
+
+```python
+ValueError
+```
+
+Error:
+
+- Serious issue.
+- Usually not recoverable.
+
+Example:
+
+```python
+MemoryError
+```
+
+---
+
+## 13. Which exceptions are commonly seen in DevOps?
+
+### Answer
+
+```python
+FileNotFoundError
+PermissionError
+ConnectionError
+TimeoutError
+ValueError
+KeyError
+JSONDecodeError
+```
+
+Used while:
+
+- Reading files
+- Calling APIs
+- Parsing JSON
+- Automating infrastructure
+
+---
+
+## 14. What is the order of Exception Handling blocks?
+
+### Answer
+
+```python
+try
+except
+else
+finally
+```
+
+---
+
+## 15. What is the difference between finally and else?
+
+### Answer
+
+| else | finally |
+|--------|---------|
+| Runs only if no exception occurs | Runs always |
+| Optional | Optional |
+| Success logic | Cleanup logic |
+
+---
+
+# Quick Revision
+
+```python
+try:
+    pass
+
+except ValueError:
+    pass
+
+except Exception as e:
+    pass
+
+else:
+    pass
+
+finally:
+    pass
+
+raise ValueError("Error")
+
+class MyException(Exception):
+    pass
+```

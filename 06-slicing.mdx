@@ -1,0 +1,112 @@
+# Python Slicing
+
+Slicing is a way to extract parts of sequences such as strings, lists, tuples, and more.
+
+Get a substring from a string:
+
+```python
+text = "Python"
+print(text[0:3])   # Pyt
+```
+
+```python
+sequence[start:stop:step]
+```
+
+- **start** → index where slicing begins (inclusive)
+- **stop** → index where slicing ends (exclusive)
+- **step** → interval between elements
+
+## String Slicing
+
+```python
+text = "Python"
+
+print(text[0:3])   # Pyt
+print(text[2:6])   # thon
+print(text[:4])    # Pyth
+print(text[3:])    # hon
+print(text[3:][0])  # h
+```
+
+## List Slicing
+
+```python
+nums = [10, 20, 30, 40, 50]
+
+print(nums[1:4])   # [20, 30, 40]
+print(nums[:3])    # [10, 20, 30]
+print(nums[2:])    # [30, 40, 50]
+```
+
+## Using Step
+
+```python
+nums = [0, 1, 2, 3, 4, 5, 6]
+
+print(nums[::2])   # [0, 2, 4, 6]
+print(nums[1::2])  # [1, 3, 5]
+```
+
+## Negative Indices
+
+Negative indices count from the end.
+
+```python
+text = "Python"
+
+print(text[-1])    # n
+print(text[-3:])   # hon
+print(text[:-2])   # Pyth
+```
+
+## Reversing a Sequence
+
+```python
+text = "Python"
+
+print(text[::-1])  # nohtyP
+```
+
+For a list:
+
+```python
+nums = [1, 2, 3, 4]
+
+print(nums[::-1])  # [4, 3, 2, 1]
+```
+
+## Common Slicing Patterns
+
+| Slice | Meaning |
+|---------|---------|
+| `a[:]` | Copy entire sequence |
+| `a[:n]` | First `n` elements |
+| `a[n:]` | Elements from index `n` onward |
+| `a[-n:]` | Last `n` elements |
+| `a[:-n]` | All except last `n` elements |
+| `a[::2]` | Every second element |
+| `a[::-1]` | Reverse sequence |
+
+## Example
+
+```python
+letters = ['a', 'b', 'c', 'd', 'e', 'f']
+
+print(letters[1:5:2])
+```
+
+### Output
+
+```python
+['b', 'd']
+```
+
+### Explanation
+
+- Start at index `1` (`'b'`)
+- Stop before index `5`
+- Take every 2nd element
+
+Result: `['b', 'd']`
+

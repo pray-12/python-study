@@ -1,0 +1,614 @@
+# Python Modules
+
+## What is a Module?
+
+A module is a Python file (`.py`) that contains variables, functions, classes, and executable code that can be reused in other Python programs.
+
+### Example
+
+File: `calculator.py`
+
+```python
+def add(a, b):
+    return a + b
+
+def subtract(a, b):
+    return a - b
+```
+
+Now use it in another file:
+
+```python
+import calculator
+
+print(calculator.add(10, 20))
+```
+
+### Output
+
+```text
+30
+```
+
+---
+
+# Why Use Modules?
+
+- Code Reusability
+- Better Organization
+- Easier Maintenance
+- Avoid Code Duplication
+- Share Functionality Across Projects
+
+---
+
+# Types of Modules
+
+## 1. Built-in Modules
+
+Provided by Python.
+
+Examples:
+
+```python
+math
+os
+sys
+random
+datetime
+json
+re
+collections
+```
+
+Example:
+
+```python
+import math
+
+print(math.sqrt(25))
+```
+
+Output:
+
+```text
+5.0
+```
+
+---
+
+## 2. User-defined Modules
+
+Modules created by programmers.
+
+Example:
+
+```python
+# mymodule.py
+
+def greet():
+    print("Hello")
+```
+
+Usage:
+
+```python
+import mymodule
+
+mymodule.greet()
+```
+
+Output:
+
+```text
+Hello
+```
+
+---
+
+# Importing Modules
+
+## Import Entire Module
+
+```python
+import math
+
+print(math.sqrt(16))
+```
+
+Output:
+
+```text
+4.0
+```
+
+---
+
+## Import Specific Function
+
+```python
+from math import sqrt
+
+print(sqrt(16))
+```
+
+Output:
+
+```text
+4.0
+```
+
+---
+
+## Import Multiple Functions
+
+```python
+from math import sqrt, factorial
+
+print(sqrt(25))
+print(factorial(5))
+```
+
+Output:
+
+```text
+5.0
+120
+```
+
+---
+
+## Import All Functions
+
+```python
+from math import *
+```
+
+⚠️ Not recommended because it can cause naming conflicts.
+
+---
+
+## Module Alias
+
+```python
+import math as m
+
+print(m.sqrt(25))
+```
+
+Output:
+
+```text
+5.0
+```
+
+---
+
+# Common Built-in Modules
+
+## math
+
+Mathematical operations.
+
+```python
+import math
+
+print(math.sqrt(16))
+print(math.pi)
+```
+
+---
+
+## random
+
+Generate random values.
+
+```python
+import random
+
+print(random.randint(1, 10))
+```
+
+---
+
+## datetime
+
+Work with dates and times.
+
+```python
+from datetime import datetime
+
+print(datetime.now())
+```
+
+---
+
+## os
+
+Interact with the operating system.
+
+```python
+import os
+
+print(os.getcwd())
+```
+
+### Common DevOps Usage
+
+```python
+os.listdir()
+os.mkdir()
+os.remove()
+os.getcwd()
+```
+
+---
+
+## sys
+
+Provides access to Python runtime information.
+
+```python
+import sys
+
+print(sys.version)
+```
+
+### Common DevOps Usage
+
+```python
+sys.argv
+sys.exit()
+sys.path
+```
+
+---
+
+## json
+
+Handle JSON data.
+
+```python
+import json
+
+data = '{"name":"John"}'
+
+result = json.loads(data)
+
+print(result)
+```
+
+Output:
+
+```python
+{'name': 'John'}
+```
+
+---
+
+# Module Search Path
+
+When Python imports a module, it searches:
+
+1. Current Directory
+2. PYTHONPATH
+3. Standard Library
+4. Site Packages
+
+Check:
+
+```python
+import sys
+
+print(sys.path)
+```
+
+---
+
+# __name__ Variable
+
+Every Python module has a special variable:
+
+```python
+__name__
+```
+
+Example:
+
+```python
+print(__name__)
+```
+
+Output:
+
+```text
+__main__
+```
+
+---
+
+# Why Use if __name__ == "__main__"?
+
+```python
+def greet():
+    print("Hello")
+
+if __name__ == "__main__":
+    greet()
+```
+
+### Purpose
+
+Prevents code from executing automatically when the file is imported as a module.
+
+---
+
+# Example
+
+## calculator.py
+
+```python
+def add(a, b):
+    return a + b
+
+if __name__ == "__main__":
+    print(add(10, 20))
+```
+
+## main.py
+
+```python
+import calculator
+```
+
+Output:
+
+```text
+No automatic execution
+```
+
+---
+
+# Packages vs Modules
+
+## Module
+
+Single Python file.
+
+```text
+calculator.py
+```
+
+---
+
+## Package
+
+Collection of modules.
+
+```text
+project/
+│
+├── __init__.py
+├── db.py
+├── api.py
+└── utils.py
+```
+
+---
+
+# Practical DevOps Example
+
+## Read Environment Variables
+
+```python
+import os
+
+db_host = os.getenv("DB_HOST")
+
+print(db_host)
+```
+
+Used in:
+
+- Docker
+- Kubernetes
+- CI/CD Pipelines
+- Jenkins
+- GitHub Actions
+
+---
+
+# Interview Questions
+
+## 1. What is a module?
+
+### Answer
+
+A module is a Python file containing reusable code such as functions, classes, and variables.
+
+---
+
+## 2. Why do we use modules?
+
+### Answer
+
+- Reusability
+- Maintainability
+- Organization
+- Separation of concerns
+
+---
+
+## 3. What is the difference between a module and a package?
+
+### Answer
+
+| Module | Package |
+|----------|----------|
+| Single .py file | Collection of modules |
+| Contains code | Organizes multiple modules |
+
+Example:
+
+```text
+calculator.py      → Module
+
+utils/
+    db.py
+    api.py
+    auth.py
+```
+
+`utils` → Package
+
+---
+
+## 4. What is the difference between import and from import?
+
+### Answer
+
+```python
+import math
+
+math.sqrt(16)
+```
+
+Requires module name.
+
+```python
+from math import sqrt
+
+sqrt(16)
+```
+
+Imports function directly.
+
+---
+
+## 5. What is an alias in Python?
+
+### Answer
+
+```python
+import math as m
+```
+
+`m` becomes an alias for `math`.
+
+---
+
+## 6. Why is from module import * not recommended?
+
+### Answer
+
+It imports everything into the current namespace and may cause naming conflicts.
+
+---
+
+## 7. What is __name__ in Python?
+
+### Answer
+
+A special variable automatically created by Python.
+
+```python
+print(__name__)
+```
+
+When a file runs directly:
+
+```text
+__main__
+```
+
+---
+
+## 8. Why do we use if __name__ == "__main__"?
+
+### Answer
+
+To execute code only when the file is run directly, not when imported.
+
+```python
+if __name__ == "__main__":
+    main()
+```
+
+---
+
+## 9. How does Python find modules?
+
+### Answer
+
+Python searches:
+
+1. Current directory
+2. PYTHONPATH
+3. Standard library
+4. Site-packages
+
+Check:
+
+```python
+import sys
+
+print(sys.path)
+```
+
+---
+
+## 10. Which modules are commonly used in DevOps?
+
+### Answer
+
+```python
+os
+sys
+json
+yaml
+subprocess
+shutil
+datetime
+logging
+requests
+pathlib
+```
+
+Used for:
+
+- File operations
+- API calls
+- Automation
+- Monitoring
+- CI/CD Pipelines
+- Infrastructure Management
+
+---
+
+# Quick Revision
+
+```python
+# Import module
+import math
+
+# Import function
+from math import sqrt
+
+# Alias
+import math as m
+
+# Special variable
+__name__
+
+# Entry point
+if __name__ == "__main__":
+    pass
+
+# Common modules
+os
+sys
+json
+random
+datetime
+math
+```

@@ -1,0 +1,23 @@
+Fabric is a Python-based automation tool that uses SSH to execute commands on remote servers. It is commonly used for deployments, server management, and DevOps automation. Fabric internally uses Paramiko for SSH communication and allows developers to automate infrastructure tasks using Python code.
+
+Why Fabric?
+
+Without Fabric:
+
+```bash
+ssh ubuntu@server
+sudo apt update
+sudo apt install nginx
+```
+
+With Fabric:
+
+```python
+from fabric import Connection
+
+c = Connection("ubuntu@server")
+c.run("sudo apt update")
+c.run("sudo apt install -y nginx")
+```
+
+Everything is automated.

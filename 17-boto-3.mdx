@@ -1,0 +1,392 @@
+# Boto3 (AWS SDK for Python)
+
+## What is Boto3?
+
+Boto3 is the official AWS SDK (Software Development Kit) for Python.
+
+It allows you to interact with AWS services programmatically, such as:
+
+- EC2
+- S3
+- IAM
+- VPC
+- RDS
+- Lambda
+- DynamoDB
+- CloudWatch
+- EKS
+
+---
+
+## Installation
+
+```bash
+pip install boto3
+```
+
+Configure AWS credentials:
+
+```bash
+aws configure
+```
+
+Example:
+
+```text
+AWS Access Key ID: XXXXXXXXX
+AWS Secret Access Key: XXXXXXXXX
+Default region: us-east-1
+Default output format: json
+```
+
+---
+
+## How Boto3 Works
+
+Boto3 provides two interfaces:
+
+### Client
+
+Low-level service access.
+
+```python
+import boto3
+
+s3 = boto3.client('s3')
+```
+
+### Resource
+
+High-level object-oriented interface.
+
+```python
+import boto3
+
+s3 = boto3.resource('s3')
+```
+
+---
+
+## Example: List S3 Buckets
+
+```python
+import boto3
+
+s3 = boto3.client('s3')
+
+response = s3.list_buckets()
+
+for bucket in response['Buckets']:
+    print(bucket['Name'])
+```
+
+---
+
+## Example: Upload File to S3
+
+```python
+import boto3
+
+s3 = boto3.client('s3')
+
+s3.upload_file(
+    'test.txt',
+    'my-bucket',
+    'test.txt'
+)
+
+print("Upload Successful")
+```
+
+---
+
+## Example: Download File from S3
+
+```python
+import boto3
+
+s3 = boto3.client('s3')
+
+s3.download_file(
+    'my-bucket',
+    'test.txt',
+    'downloaded.txt'
+)
+```
+
+---
+
+## Example: List EC2 Instances
+
+```python
+import boto3
+
+ec2 = boto3.client('ec2')
+
+response = ec2.describe_instances()
+
+for reservation in response['Reservations']:
+    for instance in reservation['Instances']:
+        print(instance['InstanceId'])
+```
+
+---
+
+## Example: Start an EC2 Instance
+
+```python
+import boto3
+
+ec2 = boto3.client('ec2')
+
+ec2.start_instances(
+    InstanceIds=['i-123456789']
+)
+```
+
+---
+
+## Example: Stop an EC2 Instance
+
+```python
+import boto3
+
+ec2 = boto3.client('ec2')
+
+ec2.stop_instances(
+    InstanceIds=['i-123456789']
+)
+```
+
+---
+
+## Common AWS Services Used with Boto3
+
+| Service | Purpose |
+|----------|----------|
+| EC2 | Virtual Servers |
+| S3 | Object Storage |
+| IAM | Users and Roles |
+| VPC | Networking |
+| Lambda | Serverless Functions |
+| RDS | Databases |
+| EKS | Kubernetes |
+| CloudWatch | Monitoring |
+| SNS | Notifications |
+| SQS | Message Queue |
+
+---
+
+## Boto3 vs AWS CLI
+
+| Boto3 | AWS CLI |
+|---------|----------|
+| Python-based | Command-line |
+| Supports logic and conditions | Manual commands |
+| Easy integration with applications | Best for quick tasks |
+| Automation scripts | Administrative tasks |
+
+---
+
+## Boto3 vs Terraform
+
+| Boto3 | Terraform |
+|---------|----------|
+| Imperative | Declarative |
+| Python code | HCL code |
+| Custom automation | Infrastructure provisioning |
+| More flexible | Easier to manage infrastructure |
+
+Example:
+
+- Create EC2 Infrastructure → Terraform
+- Configure Servers → Ansible
+- Custom AWS Automation → Boto3
+
+---
+
+## Real DevOps Use Cases
+
+### Auto Start/Stop EC2 Instances
+
+```python
+import boto3
+
+ec2 = boto3.client('ec2')
+
+ec2.stop_instances(
+    InstanceIds=['i-123456789']
+)
+```
+
+Used to save AWS costs.
+
+---
+
+### Daily S3 Backup Automation
+
+```python
+import boto3
+
+s3 = boto3.client('s3')
+
+s3.upload_file(
+    'backup.zip',
+    'backup-bucket',
+    'backup.zip'
+)
+```
+
+---
+
+### CloudWatch Monitoring Automation
+
+```python
+import boto3
+
+cloudwatch = boto3.client('cloudwatch')
+```
+
+Create custom metrics and alarms.
+
+---
+
+## Advantages of Boto3
+
+- Official AWS SDK
+- Supports all AWS services
+- Python-based automation
+- Easy integration with CI/CD pipelines
+- Large community support
+- Well-documented
+
+---
+
+## Limitations
+
+- AWS-specific
+- Requires Python knowledge
+- Not ideal for large infrastructure provisioning
+- Terraform is better for IaC
+
+---
+
+# Interview Questions & Answers
+
+## 1. What is Boto3?
+
+**Answer:**
+
+Boto3 is the official AWS SDK for Python that allows developers and DevOps engineers to interact with AWS services programmatically.
+
+---
+
+## 2. Why is Boto3 used?
+
+**Answer:**
+
+Boto3 is used to automate AWS operations such as managing EC2 instances, S3 buckets, IAM users, Lambda functions, and CloudWatch monitoring through Python scripts.
+
+---
+
+## 3. What is the difference between Client and Resource in Boto3?
+
+**Answer:**
+
+| Client | Resource |
+|----------|----------|
+| Low-level API | High-level API |
+| Faster | Easier to use |
+| Returns dictionaries | Returns objects |
+
+---
+
+## 4. How do you authenticate Boto3?
+
+**Answer:**
+
+Using AWS credentials configured through:
+
+```bash
+aws configure
+```
+
+Or by using IAM Roles attached to EC2 instances.
+
+---
+
+## 5. What are some common Boto3 services?
+
+**Answer:**
+
+- EC2
+- S3
+- IAM
+- Lambda
+- DynamoDB
+- CloudWatch
+- EKS
+
+---
+
+## 6. Boto3 vs AWS CLI?
+
+**Answer:**
+
+AWS CLI is used for command-line operations, while Boto3 is used for programmatic automation using Python.
+
+---
+
+## 7. Boto3 vs Terraform?
+
+**Answer:**
+
+Terraform is used for Infrastructure as Code, while Boto3 is used for custom AWS automation and scripting.
+
+---
+
+## 8. How can Boto3 help a DevOps Engineer?
+
+**Answer:**
+
+Boto3 can automate:
+
+- EC2 management
+- S3 backups
+- IAM user creation
+- CloudWatch alarms
+- Cost optimization tasks
+- EKS automation
+
+---
+
+## 9. Give a real-world use case of Boto3.
+
+**Answer:**
+
+A DevOps engineer can write a Boto3 script to automatically stop non-production EC2 instances every night and start them in the morning to reduce AWS costs.
+
+---
+
+## 10. Is Boto3 important for DevOps?
+
+**Answer:**
+
+Yes, Boto3 is useful for AWS automation. However, Terraform and Ansible are typically used more frequently in day-to-day DevOps work. Boto3 is valuable when custom AWS scripting is required.
+
+---
+
+# DevOps Learning Priority
+
+1. Linux
+2. Python Basics
+3. Git & GitHub
+4. Jenkins / GitHub Actions
+5. Docker
+6. Kubernetes
+7. Terraform
+8. Ansible
+9. AWS Core Services
+10. Boto3
+
+**Recommendation:** Learn Terraform and Ansible first, then learn Boto3 for advanced AWS automation.
